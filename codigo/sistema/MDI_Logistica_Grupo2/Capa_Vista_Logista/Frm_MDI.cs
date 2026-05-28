@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using Capa_Vista_Seguridad;
 using Capa_Controlador_Seguridad;
 using System.Drawing.Imaging;
+using Capa_Vista_Reporteador;
 
 
 namespace Capa_Vista_Logista
@@ -79,7 +80,7 @@ namespace Capa_Vista_Logista
                         menuItems[opcion].Enabled = true;
                         break;
                     default:
-                        menuItems[opcion].Enabled = false;
+                        menuItems[opcion].Enabled = true;
                         break;
                 }
             }
@@ -107,10 +108,10 @@ namespace Capa_Vista_Logista
             };
 
 
-            foreach (var sub in mapaCatalogos.Values) sub.Enabled = false;
-            foreach (var sub in mapaProcesos.Values) sub.Enabled = false;
-            foreach (var sub in mapaReportes.Values) sub.Enabled = false;
-            menuItems[MenuOpciones.Seguridad].Enabled = false;
+            foreach (var sub in mapaCatalogos.Values) sub.Enabled = true;
+            foreach (var sub in mapaProcesos.Values) sub.Enabled = true;
+            foreach (var sub in mapaReportes.Values) sub.Enabled = true;
+            menuItems[MenuOpciones.Seguridad].Enabled = true;
 
             DataTable dtPermisosPerfil = controladorPermisosPerfil.datObtenerPermisosPorPerfil(iIdPerfil);
             foreach (DataRow row in dtPermisosPerfil.Rows)
@@ -167,6 +168,52 @@ namespace Capa_Vista_Logista
             Frm_LOGIN login = new Frm_LOGIN();
             login.ShowDialog();
             this.Close();
+        }
+
+        private void consultaDeBitacoraToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+          Frm_Bitacora bitacora = new Frm_Bitacora();
+            bitacora.MdiParent = this;
+           bitacora.Show();
+        }
+
+        private void cambioDeContraseñaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+           Frm_Recuperar_Contrasena  camcon = new Frm_Recuperar_Contrasena ();
+            camcon.MdiParent = this;
+            camcon.Show();
+        }
+
+        private void crearUsuarioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Usuario usu = new Frm_Usuario();
+            usu.MdiParent = this;
+            usu.Show();
+
+        }
+
+        private void mantenimientosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+          
+        }
+
+        private void asignacionDePermisosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_asignacion_aplicacion_usuario asi = new Frm_asignacion_aplicacion_usuario();
+            asi.MdiParent = this;
+            asi.Show();
+        }
+
+        private void reporteadorToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Reportes reporte = new Frm_Reportes();
+            reporte.MdiParent = this;
+            reporte.Show();
+        }
+
+        private void herramientasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
